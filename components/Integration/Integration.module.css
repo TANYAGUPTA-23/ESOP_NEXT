@@ -1,0 +1,313 @@
+
+
+/* === INTEGRATION SECTION === */
+.integration-section {
+  position: relative;
+  background: #04070D;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 3;
+}
+
+.integration-wrapper {
+  max-width: 1340px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+/* HEADER */
+.intgeration-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.integration-section .header-tag-container {
+  display: inline-flex;
+  margin-bottom: 16px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* margin-bottom: 24px; */
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.integration-section .header-tag-container::before {
+  content: url("/assets/hero.svg");
+  display: block;
+  margin-right: 8px;
+}
+
+.integration-section .header-tag-text {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+}
+
+.integration-section .header-title {
+    margin-bottom: 16px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 60px;
+  max-width: 650px;
+      background: linear-gradient(100.18deg, #D5DBE6 51.66%, #e75364 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* margin-bottom: 0; */
+}
+
+.integration-section .header-subtitle {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  /* margin-top: 16px; */
+
+}
+/* IMAGE/VIDEO CONTAINER */
+.integration-img {
+  position: relative;
+  width: 100%;
+  max-width: 865px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Video styling like image */
+.integration-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
+  object-fit: cover;   /* cover works well for video too */
+}
+
+.integration-img .cta-btn2 {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background-color: #E11F35;
+  color: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  overflow: hidden;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+  .text-hover{
+    display: none !important;
+  }
+
+.integration-img .cta-btn2:hover {
+  /* background-color: #ff2d44; */
+  /* transform: translateX(-50%) translateY(-2px); */
+  .text-default{
+    display: none;
+  }
+  .text-hover{
+    display: block !important;
+  }
+}
+
+/* --- TEXT CONTAINER --- */
+.text-wrapper {
+  position: relative;
+  display: inline-block;
+  height: 20px; /* keeps button height stable */
+  overflow: hidden;
+}
+
+/* Both texts share same position */
+.text {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Initial positions */
+.text-default {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.text-hover {
+  transform: translateY(100%);
+  /* opacity: 0; */
+}
+
+/* On hover – smooth slide up */
+.cta-btn2:hover .text-default {
+  transform: translateY(-100%);
+  /* opacity: 0; */
+}
+
+.cta-btn2:hover .text-hover {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --- ICON ANIMATION --- */
+.cta-btn2 img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.cta-btn2:hover img {
+  transform: translateX(6px);
+}
+
+
+@media (min-width: 1200px) {
+  .integration-img {
+    height: 404px;
+  }
+  .integration-image,
+  .integration.image {
+    height: 100%;        /* fill the fixed-height container on large screens */
+    object-fit: cover;   /* crop minimally to preserve aspect */
+  }
+}
+
+/* Tablets & small laptops */
+@media (max-width: 992px) {
+  .integration-img {
+    height: 360px;
+  }
+
+  .integration-image,
+  .integration.image {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Tablets portrait */
+@media (max-width: 768px) {
+  .integration-img {
+    height: 300px;
+  }
+
+  .integration-image,
+  .integration.image {
+    height: 100%;
+    object-fit: contain; /* avoid cropping on smaller screens */
+  }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+  .integration-img {
+    height: auto; /* let image height adjust naturally */
+  }
+
+  .integration-image,
+  .integration.image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 400px) {
+  .integration-img {
+    height: auto;
+  }
+
+  .integration-image {
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .header-title {
+    font-size: 40px;
+    line-height: 52px;
+  }
+
+  .integration-img .cta-btn2 {
+    top: 16px;
+    font-size: 15px;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+
+  .header-subtitle {
+    font-size: 15px;
+  }
+
+  .integration-img .cta-btn2 {
+    top: 14px;
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+
+  .integration-img .cta-btn2 img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .integration-section {
+    padding: 60px 16px;
+  }
+
+  .header-title {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .integration-img {
+    border-radius: 10px;
+  }
+
+  .integration-img .cta-btn2 {
+    top: 10px;
+    font-size: 13px;
+    padding: 6px 14px;
+    gap: 6px;
+  }
+
+  .integration-img .cta-btn2 img {
+    width: 14px;
+    height: 14px;
+  }
+}

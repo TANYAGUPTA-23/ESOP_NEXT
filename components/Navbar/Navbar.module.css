@@ -1,0 +1,400 @@
+
+/* === Navbar Base === */
+.navbar {
+  width: 100%;
+  height: 76px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0 30px; /* Default for large screens */
+  border-bottom: 1px solid #d8e7f21f;
+  background: transparent;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Inner Wrapper === */
+.navbar-wrapper {
+  width: 100%;
+  max-width: 1320px;
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+}
+
+/* === Left Logo === */
+.nav-left img {
+  width: 166px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* === Center Links === */
+.nav-center {
+  width: 484px;
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #13161c;
+  border: 1px solid #d8e7f233;
+  border-radius: 100px;
+}
+
+.nav-center a {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffffb2;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 6px 6px;
+}
+
+.nav-center a:hover {
+  color: #ffffff;
+}
+
+/* === Right Section === */
+.nav-right {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Contact Box */
+.nav-contact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  color: #e5e7eb;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-contact:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-contact img {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-contact span {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #e5e7eb;
+}
+
+/* Button */
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 157px;
+  height: 36px;
+  /* padding: 8px 20px; */
+  border-radius: 8px;
+  background: #e11f35;
+  border: 1px solid #f2dad812;
+  cursor: pointer;
+      transition: all 0.2s ease-in-out;
+}
+
+/* .nav-button:hover {
+    background-color: #ff384d;
+    border-color: #ff384d;
+    box-shadow: 0 8px 25px rgba(225, 31, 53, 0.6);
+    transform: translateY(-2px);
+} */
+
+.nav-button span {
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff;
+  letter-spacing: 0%;
+}
+
+.nav-button img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hamburger Menu Button */
+.hamburger-menu {
+  display: none; /* Hidden by default (Desktop view) */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 20;
+  position: relative;
+}
+.hamburger-icon,
+.hamburger-icon::before,
+.hamburger-icon::after {
+  display: block;
+  width: 18px;             /* smaller width */
+  height: 2px;             /* thinner line */
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.hamburger-icon::before,
+.hamburger-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.hamburger-icon::before {
+  top: -6px;               /* tighter spacing */
+}
+
+.hamburger-icon::after {
+  bottom: -6px;
+}
+
+/* Active state (X icon) */
+.hamburger-menu.is-active .hamburger-icon {
+  background-color: transparent;
+}
+
+.hamburger-menu.is-active .hamburger-icon::before {
+  transform: rotate(45deg) translate(3px, 5px); /* smaller movement */
+}
+
+.hamburger-menu.is-active .hamburger-icon::after {
+  transform: rotate(-45deg) translate(3px, -5px);
+}
+
+
+/* Mobile Overlay */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 5; /* Below hamburger/navbar */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.mobile-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s 0s;
+}
+
+/* Mobile Menu Drawer */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background-color: #13161c;
+  overflow-y: auto;
+  z-index: 15;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  padding-top: 80px;
+  /* box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5); */
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1rem 20px;
+}
+
+.mobile-links a {
+  color: #ffffffb2;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  width: 100%;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.mobile-links a:hover {
+  color: #ffffff;
+}
+
+.mobile-links .nav-button {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 1rem;
+  padding-left: 1rem;
+  background: #e11f35;
+  border: 1px solid #f2dad812;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-links .nav-button:hover {
+  background: #c91c2f;
+}
+
+.nav-button-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+/* === Responsive Design === */
+
+/* Below 1440px: Reduce padding */
+@media (max-width: 1440px) {
+  .navbar {
+    padding: 0 20px;
+  }
+}
+
+/* Below 1200px: Further reduce padding */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 1020px) {
+    .nav-contact{
+        padding: 0;
+    }
+}
+
+/* Below 1024px: Further reduce padding */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 10px;
+  }
+}
+
+.nav-phone{
+  font-family: 'Inter', sans-serif;
+}
+
+/* Below 768px: Hide nav-center and nav-contact, show hamburger, reduce padding */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  .nav-center {
+    display: none;
+  }
+  .nav-contact {
+    display: none;
+  }
+  .hamburger-menu {
+    display: block;
+  }
+  .mobile-links .nav-button {
+    display: none;
+  }
+}
+
+/* Below 600px: Also hide nav-button, reduce padding */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 15px;
+  }
+  .nav-button {
+    display: none;
+  }
+.mobile-links .nav-button {
+  display: inline-flex;
+  align-items: center; /* optional: center horizontally */
+  gap: 8px; /* space between icon and text */
+  line-height: 1; /* prevents text misalignment */
+  vertical-align: middle;
+  width: 70%;
+}
+
+.mobile-links .nav-button img {
+  height: 18px;
+  width: 18px;
+  display: block; /* removes bottom whitespace */
+  object-fit: contain;
+}
+
+}
+
+/* Below 480px: Minimal padding */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 10px;
+  }
+  .mobile-menu {
+    width: 250px;
+  }
+    .mobile-links .nav-button {
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+  }
+      .mobile-links .nav-button img{
+        height: 18px;
+        width: 18px;
+      }
+}
+
+.all-btns span,
+.all-btns img {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Text only loops */
+.all-btns:hover span {
+  animation: textLoopUpDown 0.3s ease-in-out forwards;
+}
+
+/* Reset text when hover ends */
+.all-btns:not(:hover) span {
+  animation: textLoopDownUp 0.3s ease-in-out forwards;
+}
+
+/* Image loops + rotates */
+.all-btns:hover img {
+  animation: imgLoopUpDown 0.3s ease-in-out forwards;
+}
+
+/* Reset image when hover ends */
+.all-btns:not(:hover) img {
+  animation: imgLoopDownUp 0.3s ease-in-out forwards;
+}

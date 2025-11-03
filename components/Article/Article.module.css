@@ -1,0 +1,278 @@
+
+.articles-section {
+  /* min-height: 100vh; */
+  display: flex;
+  justify-content: center;
+  /* Use small horizontal padding and let the centered .article-wrapper
+     control the max-width. This prevents fixed large paddings from
+     causing overflow on medium screens. */
+  padding: 100px 20px;
+  overflow-x: hidden;
+  position: sticky;
+  top:0;
+    background-color: #0b0c10;
+    z-index: 7;
+}
+
+.article-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  align-items: center;
+}
+
+.article-wrapper .questions-header-subtitle {
+  max-width: 540px;
+}
+
+.article-grid {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.article-card {
+  /* Allow cards to be fluid and wrap without forcing overflow.
+     flex: 1 1 320px -> grow, shrink, base 320px. */
+  flex: 1 1 320px;
+  max-width: 420px; /* keep a reasonable maximum on large screens */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #04070D;
+  border-top: 1px solid rgba(216, 231, 242, 0.1);
+  box-shadow: 0 0 10px rgba(216, 231, 242, 0.05),
+              0px 2px 1px 0px rgba(207, 231, 255, 0.2) inset;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  min-width: 0; /* allow shrinking below intrinsic sizes when needed */
+}
+
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(216, 231, 242, 0.1),
+              0px 2px 1px 0px rgba(207, 231, 255, 0.2) inset;
+  border-color: transparent;
+}
+
+
+.article-card__image-container {
+  width: 100%;
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #10131C;
+  border-top: 1px solid rgba(216, 231, 242, 0.1);
+  box-shadow: 0px -1px 1px 0px rgba(207, 231, 255, 0.1) inset,
+              0px 2px 1px 0px rgba(207, 231, 255, 0.2) inset;
+}
+
+.article-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-card__content-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-card__content-text-title {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 30px;
+  color: #FFFFFF;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.article-card__author-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+}
+
+.article-card__author-avatar-wrapper {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0px 1px 1px 0px rgba(207, 231, 255, 0.2) inset,
+              0px -1px 1px 0px rgba(207, 231, 255, 0.1) inset;
+  background: transparent;
+  overflow: hidden;
+}
+
+.article-card__author-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.article-card__author-name {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #D5DBE6;
+  white-space: nowrap;
+}
+
+.article-footer {
+  width: 100%;
+  max-width: 1280px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.article-footer__button {
+  width: 165px;
+  height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid #71717A;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.article-footer__button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
+}
+
+
+@media (max-width: 1360px) {
+  /* Reduce the large side paddings on medium screens so content can
+     wrap naturally without overflow. */
+  .articles-section {
+    padding: 100px 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .articles-section {
+    padding: 80px 40px;
+  }
+  .article-grid {
+    justify-content: center;
+    gap: 30px;
+  }
+  .article-card {
+    flex-basis: calc(50% - 15px);
+  }
+}
+
+@media (max-width: 680px) {
+  .articles-section {
+    padding: 50px 20px;
+    top: 50px;
+  }
+  .article-header__title {
+    font-size: 36px;
+    line-height: 1.3;
+  }
+  .article-wrapper {
+    gap: 40px;
+  }
+  .article-grid {
+    /* flex-direction: column; */
+    gap: 20px;
+  }
+  .article-card {
+    flex-basis: 100%;
+    width: 100%;
+    padding: 16px;
+    gap: 16px;
+  }
+  .article-card__image-container {
+    height: 180px;
+  }
+  .article-footer__button {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+/* ---------------------- */
+/* 📱 MOBILE HORIZONTAL SCROLL FOR ARTICLE CARDS */
+/* ---------------------- */
+@media (max-width: 650px) {
+  .article-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;               /* keep cards in one line */
+    overflow-x: auto;                /* horizontal scroll */
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;   /* snap to each card */
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    padding-bottom: 16px;
+  }
+
+  .article-card {
+    flex: 0 0 85%;                   /* each card ~85% of screen width */
+    max-width: 85%;
+    min-width: 280px;
+    scroll-snap-align: start;
+    border-radius: 20px;
+    background: #04070D;
+    border-top: 1px solid rgba(216, 231, 242, 0.1);
+    box-shadow: 0 0 10px rgba(216, 231, 242, 0.05),
+                0px 2px 1px 0px rgba(207, 231, 255, 0.2) inset;
+    flex-shrink: 0;
+    padding: 20px;
+  }
+
+  /* hide scrollbar */
+  .article-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .article-card__image-container {
+    height: 200px;
+  }
+
+  .article-card__content-text-title {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .article-footer__button {
+    width: 100%;
+    max-width: 220px;
+  }
+}
